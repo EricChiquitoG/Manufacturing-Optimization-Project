@@ -14,7 +14,6 @@ This student project combines both elements:
 
 This mirrors mechanisms used in modern digital manufacturing platforms and provides practical experience with optimization, distributed design, and system integration.
 
----
 
 ## 2. What Will Be Developed
 
@@ -24,19 +23,20 @@ Students will build a simplified but realistic **optimization and coordination p
 - Accepts process-chain scenarios (e.g., disassembly → cleaning → machining).
 - Retrieves actors and their capabilities.
 - Computes the “route” plan based on criteria such as cost, time, or emissions.
+- Aggregates LCA data to calculate overall cost
 - Outputs a proposed assignment of processes to actors.
 
 ### 2.2 Actor Registry
-- Stores actors, their capabilities, constraints, and performance metrics.
+- Stores actor metadata.
 - Provides data to the optimization engine through events or simple APIs.
 
 ### 2.3 Actor Simulators
 - Represent real plants or service providers.
-- Subscribe to plan proposals.
+- Subscribe to process proposals.
 - Respond with acceptance or rejection of assigned tasks.
 
 ### 2.4 Messaging Infrastructure
-A message broker enables asynchronous communication between all components.
+- A message broker enables asynchronous communication between all components.
 
 ### 2.5 User Interface / API
 - Simple user-facing interface.
@@ -44,7 +44,6 @@ A message broker enables asynchronous communication between all components.
 - Receives updates on plan confirmations or failures.
 
 
----
 
 ## 3. Scope of the Project (10 Weeks)
 
@@ -58,15 +57,16 @@ This project is designed for a **10-week timeline** and focuses on producing a *
 - Event-driven communication between services.
 - A minimal interface for scenario input and result display.
 - Basic actor acknowledgment flow.
+- LCA data aggregation.
 - **Containerized deployment using Docker or Kubernetes.**
 
 ### Good to include (to discuss).
-- Security and signatures
+- Security integrated into message broker (encryption, access control)
 - Decentralized approach (Zero Knowledge, Local ranking)
----
+
 ## 4. Technologies (General Guidelines but Flexible)
 
-The project is intentionally flexible. Students may choose their own tools, but the following elements are required:
+- The project is intentionally flexible. Students may choose their own tools, but the following elements are required:
 
 ### 4.1 Optimization
 - Any solver or heuristic (LP, MILP, constraint programming, or greedy).
@@ -74,6 +74,7 @@ The project is intentionally flexible. Students may choose their own tools, but 
 
 ### 4.2 Messaging
 - Any broker supporting publish/subscribe patterns.
+- Suggestion: RabbitMQ https://www.rabbitmq.com/
 
 ### 4.3 Services / Components
 - Modular services built using any programming languages or frameworks.
